@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十二系情感人设</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#262d36;--txt:#e6edf3;--dim:#8b949e;--accent:#7fb2ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b2430,#0d1117 60%);color:var(--txt);font:16px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:44px 20px 90px}
+h1{font-size:28px;line-height:1.35;margin:0 0 8px}
+.sub{color:var(--dim);font-size:14px;margin-bottom:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:16px}
+.qnum{color:var(--accent);font-size:13px;letter-spacing:.08em;margin-bottom:10px}
+.stage{display:inline-block;font-size:12px;color:#9fc0ff;border:1px solid #33445c;background:#1a2432;border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.set{color:#a8b4c4;font-size:14px;line-height:1.75;border-left:2px solid #2f3a49;padding-left:12px;margin-bottom:16px}
+.q{font-size:20px;line-height:1.6;margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;background:#1c232c;border:1px solid var(--line);color:var(--txt);padding:14px 16px;border-radius:10px;margin-bottom:10px;font:inherit;cursor:pointer;transition:.15s}
+.opt:hover{border-color:#3d5c86;background:#212a35}
+.opt.sel{border-color:var(--accent);background:#1e2d44}
+.skip{background:transparent;color:var(--dim);border-style:dashed}
+.bar{height:6px;background:#212a35;border-radius:99px;overflow:hidden;margin:8px 0 22px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#4f7fff,#7fb2ff);transition:.25s}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:6px}
+.nav .mid{color:var(--dim);font-size:13px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}
+.track{height:8px;background:#212a35;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.track i{display:block;height:100%;border-radius:99px}
+.desc{color:var(--dim);font-size:13px;margin:-6px 0 18px}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--dim);margin-left:6px}
+.big{font-size:34px;font-weight:600;margin:4px 0}
+.foot{color:var(--dim);font-size:12px;margin-top:26px}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);padding:10px 18px;border-radius:10px;font:inherit;cursor:pointer}
+button.ghost:hover:not(:disabled){border-color:var(--accent)}
+button.ghost:disabled{opacity:.35;cursor:default}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="intro">
+    <h1>十二系情感人设</h1>
+    <div class="sub">12 维 / 49 题 / 按时间顺序 / 全部在本机运行</div>
+    <div class="card">
+      <p>题目按关系的时间顺序排：<b>刚认识 → 暧昧 → 确定关系 → 稳定 → 结束后</b>。做到哪一步，右上角会显示。</p>
+      <p>每题先读阶段和设定，再回答“你最先想到的是哪一个”。“最先”是关键——念头有先后，四个选项在这一点上互斥。</p>
+      <p>选项里不只有他：朋友、工作、你自己也是答案的一部分。</p>
+      <p><b>没经历过也没关系。</b>这题测的是你会怎么设想，不是履历。按“如果发生在你身上，最可能的第一反应”答。</p>
+      <p style="color:#8b949e;font-size:13px">每题另有两个不计分的标记：都不像我 / 好几个都像。</p>
+    </div>
+    <button class="ghost" id="start">开始</button>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="row"><span id="pnum"></span><span id="pskip"></span></div>
+    <div class="bar"><i id="pbar"></i></div>
+    <div class="card">
+      <div class="qnum" id="qnum"></div>
+      <div><span class="stage" id="qstage"></span></div>
+      <div class="set" id="qset"></div>
+      <div class="q" id="qtext"></div>
+      <div id="opts"></div>
+    </div>
+    <div class="nav">
+      <button class="ghost" id="prev">上一题</button>
+      <span class="mid" id="mid"></span>
+      <span></span>
+    </div>
+  </section>
+
+  <section id="result" class="hide">
+    <h1>你的结果</h1>
+    <div class="sub" id="rsub"></div>
+    <div class="card">
+      <div class="qnum">主人格</div>
+      <div class="big" id="mainName"></div>
+      <div class="desc" id="mainDesc"></div>
+      <div class="qnum">辅人格</div>
+      <div class="big" id="auxName" style="font-size:24px"></div>
+      <div class="desc" id="auxDesc"></div>
+    </div>
+    <div class="card">
+      <div class="qnum">十二维排序</div>
+      <div id="dims"></div>
+    </div>
+    <div class="card">
+      <div class="qnum">这次作答的质地</div>
+      <p id="quality"></p>
+    </div>
+    <button class="ghost" id="again">重新测一次</button>
+    <div class="foot">娱乐向创作，不构成心理或医学建议。别当诊断，也别当终身标签。</div>
+  </section>
+
+</div>
+<script>
+var DIMS = [
+  {k:"grav", n:"重力系", d:"你会本能地把对方排进日程里——不是黏，是先想到他。"},
+  {k:"buoy", n:"浮力系", d:"你不太需要把关系吊在一个人身上，走散了也能自己浮起来。"},
+  {k:"denpa",n:"电波系", d:"你的脑内频道和别人不同，常把一句普通的话听成暗号。"},
+  {k:"deep", n:"深海系", d:"话在心里过三遍才决定要不要说，多数时候选择不说。"},
+  {k:"moon", n:"月光系", d:"你能照亮别人，但不让人把灯拿走——给得刚好，不给全部。"},
+  {k:"jirai",n:"地雷系", d:"你对语气和间隔特别敏感，一点模糊就能在心里炸开。"},
+  {k:"utsu", n:"郁娇系", d:"你的在意很重，容易一边靠近一边怕被丢下。"},
+  {k:"tsun", n:"傲沉系", d:"嘴上说的是反的，事后自己先难受。"},
+  {k:"clear",n:"清醒系", d:"你能心动，但不让心动接管方向盘——边界、成本、止损都算得清。"},
+  {k:"guard",n:"守护系", d:"你先想的是对方过得好不好，自己的排在后面。"},
+  {k:"dep",  n:"依赖系", d:"你需要一个明确的回应来确认自己没被放下。"},
+  {k:"flirt",n:"轻浮系", d:"你更愿意让关系轻一点，来去自由，不急着定义。"}
+];
+
+var Q = [
+ ["① 刚认识 · 还没说破","认识三个月，聊得不错但谁都没开口。这周末他说想一个人待着，没解释原因。","你最先想到的是？",[["下周能不能补一天，先约上","grav"],["好，但心里有点沉","deep"],["是不是我哪里让他烦了","utsu"],["他是不是累了，要不要带点吃的","guard"]]],
+ ["① 刚认识 · 还没说破","他记得你说过的一个很小的细节，比如你随口提过的那家店。","第一反应是？",[["夸他记性好，转头就忘","flirt"],["他是不是把我说的话都存起来了","denpa"],["有点不安，怕他记得太多","jirai"],["高兴，但别因此加码","clear"]]],
+ ["① 刚认识 · 第一次单独吃饭","第一次单独吃饭，他有点紧张，话比平时少。","你先做的是？",[["主动找话题","buoy"],["安静听他说","moon"],["装作不在意，其实一直在看他","tsun"],["等他先开口","dep"]]],
+ ["① 刚认识 · 朋友婚礼","朋友婚礼上，他坐你旁边，一整晚都在照顾你，别人都以为你们是一对。","你最先想到的是？",[["那就顺水推舟，看会不会成","grav"],["回去各过各的，也没关系","buoy"],["他是不是对谁都这样","moon"],["别想太多，看他之后怎么做","clear"]]],
+ ["① 刚认识 · 聚会","聚会上有人一直找你聊天，很热情，你并不讨厌。","最先想到的是？",[["聊着，不拒绝也不承诺","flirt"],["就当认识个朋友","buoy"],["我是不是该先想到他","grav"],["对方是不是需要人陪","guard"]]],
+
+ ["② 暧昧期 · 有来有回","约好的一顿饭，他下午发消息说临时有事，改天。没有说是什么事。","第一反应是？",[["算了，改天，我自己找点事","buoy"],["没事，回头我自己去吃一遍","moon"],["随便你","tsun"],["是不是不想见我","dep"]]],
+ ["② 暧昧期 · 半夜","凌晨一点，他发来「今天风很大」，没别的。你上一句还是下午说的。","脑子里先出现的是？",[["一句暗号，我该接一句怪话","denpa"],["他是不是在暗示什么","jirai"],["降温了，回一句就好","clear"],["回个表情包，不接","flirt"]]],
+ ["② 暧昧期 · 三四个月","你今天状态很差，工作出了岔子。他正好在忙，两小时没回你消息。","你最想先做的是？",[["不说，自己待着","deep"],["发一句「算了没事」，等他来问","utsu"],["找朋友说两句，不指望他","buoy"],["直接跟他说：我今天不太好","grav"]]],
+ ["② 暧昧期 · 刚加了社交账号","刷到他点赞了别人的照片，你发的那条他没点。","最先冒出来的是？",[["反复看那条，心里过不去","jirai"],["不值得为这个耗","clear"],["我也去点别人的，扯平","flirt"],["他是不是在暗示什么","denpa"]]],
+ ["② 暧昧期 · 一起吃饭","饭桌上他由衷地夸了别人一句，很真诚，没有别的意思。","第一反应是？",[["「那你找他去」","tsun"],["那我呢","dep"],["跟着一起夸","buoy"],["笑着听，心里记一下","moon"]]],
+ ["② 暧昧期 · 两个月","聊到一半，他忽然问：「我们这样算什么？」","最先想说出口的是？",[["说清楚现在是什么、能不能继续","clear"],["打个哈哈带过去","flirt"],["讲个奇怪的比喻绕开","denpa"],["心里一紧，怕他要走","jirai"]]],
+ ["② 暧昧期 · 有来有回","三天没说话了，谁都没先开口。最后一次聊天停在你说「好」。","最先冒出来的是？",[["怕就这样断了","dep"],["各过各的，也没什么","buoy"],["想发一句很轻的","moon"],["等他先开口","tsun"]]],
+ ["② 暧昧期 · 半夜","半夜他发来一首歌，没说一句话，也没说为什么发。","你先想到的是？",[["循环，猜哪句是给我的","denpa"],["他是不是在告别","jirai"],["听完，明天再问","clear"],["好听，睡了","flirt"]]],
+ ["② 暧昧期 · 三个月","他问你「你理想的关系是什么样的」。","你先想到的是？",[["不用太满，各自一块地方","moon"],["没想过（其实想过很多遍）","tsun"],["希望一直在，别走","dep"],["开心就好，别想太远","buoy"]]],
+ ["② 暧昧期 · 两个月","前两周每天聊到半夜，这两天他回得越来越慢，从一小时变成半天。","最先想到的是？",[["数分钟数","jirai"],["问清楚，不行就收","clear"],["他不找我我也不找他","flirt"],["脑补一整套原因","denpa"]]],
+ ["② 暧昧期 · 有来有回","有人对你示好，条件不错，你并不讨厌，但还没有别的想法。","最先想到的是？",[["聊着，不拒绝也不承诺","flirt"],["这像不像某个剧情的开头","denpa"],["怕自己当真","jirai"],["先想清楚代价","clear"]]],
+ ["② 暧昧期 · 三个月","他把自己用了很多年的一件旧东西送给你。","你第一个念头是？",[["这像是一个约定","grav"],["他为什么现在给我","deep"],["是不是要走了","utsu"],["我得还他点什么","guard"]]],
+ ["② 暧昧期 · 一个月","他说「我喜欢你」，但没说要在一起，也没说以后。","你先想到的是？",[["先享受这句话，不追问","moon"],["「哦」，回去想一晚上","tsun"],["那我们算什么","dep"],["说出来就够了，不必绑","buoy"]]],
+ ["② 暧昧期 · 半年","他有个很爱跟他开玩笑的朋友，玩笑里有几句让你不太舒服。","最先想到的是？",[["我记住每一个玩笑了","jirai"],["有没有越界，没有就不管","clear"],["跟着开玩笑，显得不在意","flirt"],["把玩笑拆开分析","denpa"]]],
+ ["② 暧昧期 · 开始动心","你发现自己开始期待他的消息，看到他名字会先停一下。","最先想到的是？",[["正常，不必认真","flirt"],["翻来覆去想很多遍","denpa"],["警惕，怕自己陷进去","jirai"],["记下来，观察一段再说","clear"]]],
+ ["② 暧昧期 · 有来有回","他的朋友圈突然变成三天可见，你被挡在外面。","最先想到的是？",[["他是不是有新的人了","jirai"],["他是不是想让我注意到","denpa"],["算了，反正也没在一起","flirt"],["我要不要问他一句","dep"]]],
+ ["② 暧昧期 · 三个月","他提议下个月一起出去玩，四五天，问你的意见。","你先想到的是？",[["那我要开始排行程了","grav"],["先看看时间合不合适，别冲动","clear"],["好玩，但别把它当什么暗示","buoy"],["一起出去会不会太近","moon"]]],
+ ["② 暧昧期 · 深夜","他喝醉了给你打电话，说了很多平时不会说的话。","最先想到的是？",[["这些是真话吗","deep"],["他明天会不会后悔","jirai"],["他是不是只在这种时候才找我","utsu"],["先记下来，明天再看","clear"]]],
+ ["② 暧昧期 · 有来有回","他一个朋友私下联系你，说他最近状态不太好，让你多留意。","最先想到的是？",[["他是不是有事瞒着我","jirai"],["我该不该主动一点","dep"],["那我先去看看他","guard"],["先问问他朋友到底怎么了","clear"]]],
+
+ ["③ 确定关系 · 三个月内","你们处得不错，但一次聊天里发现：他想留在这座城市，你想走。","你最先想到的是？",[["珍惜现在，不急着定义以后","moon"],["先说「都行」，心里开始退","tsun"],["能不能为我改一点","dep"],["慢慢淡掉，不用摊牌","buoy"]]],
+ ["③ 确定关系 · 半年","他发烧了，说不用你管，让你别过来。","你最先想到的是？",[["我是不是被推开了","utsu"],["买药送过去，放门口","guard"],["那我留下来陪着","grav"],["好，然后一直留意消息","deep"]]],
+ ["③ 确定关系 · 一年","你要去另一个城市工作，他留在原地。","最先想到的是？",[["多久见一次，怎么安排","grav"],["不说舍不得","deep"],["他会不会变","utsu"],["先把他那边安顿好","guard"]]],
+ ["③ 确定关系 · 一年","他把你介绍给朋友，说「这是我朋友」。你们已经在一起一年了。","第一反应是？",[["本来也还没到那步","buoy"],["笑一下，回去再想","moon"],["「是啊」","tsun"],["想要一个更明确的说法","dep"]]],
+ ["③ 确定关系 · 一年","他做了一件让你失望的事——不是大事，比如忘了纪念日、答应的事没做。第二天来道歉，很诚恳。","最先冒出来的是？",[["没事（其实记住了）","deep"],["早就知道会这样","utsu"],["先安抚他","guard"],["听完，把话说清楚","clear"]]],
+ ["③ 确定关系 · 半年","他要出差一个月，明天早上的飞机。","你最先想到的是？",[["帮他收行李，列清单","guard"],["把这一个月的联系排满","grav"],["注意安全，不多说","deep"],["他回来会不会不一样","utsu"]]],
+ ["③ 确定关系 · 两年","他说「最近有点累，想静一静」，没说多久。","最先冒出来的是？",[["那我怎么办","dep"],["好，各自安静一阵","buoy"],["我在，需要时找我","moon"],["随你（然后一直看手机）","tsun"]]],
+ ["③ 确定关系 · 半年","他忽然问你：「你是不是在生气？」其实你只是累了。","最先想到的是？",[["说没有，然后讲件不相干的事","denpa"],["他是不是觉得我在闹","jirai"],["说清楚我气的是什么","clear"],["哪有，跳过","flirt"]]],
+ ["③ 确定关系 · 一年","他忘了你们说好的约定，而且忘得很自然，像根本没记住。","最先冒出来的是？",[["不提，自己消化","deep"],["我就知道会这样","utsu"],["没关系，提醒他下次","guard"],["直接说不高兴","grav"]]],
+ ["③ 确定关系 · 一年","你生病了，他放下手上的事来看你，还带了粥。","你先想到的是？",[["他终于来了，又怕他嫌麻烦","utsu"],["不用特意来（心里高兴）","guard"],["让他多待一会儿","grav"],["装作不严重","deep"]]],
+ ["③ 确定关系 · 三个月","他说他怕自己配不上你，说自己哪哪都不够好。","你最先想到的是？",[["一起变好，别想这些","grav"],["我知道","deep"],["那我也不好，我们一样","utsu"],["先肯定他，把他的不安接住","guard"]]],
+ ["③ 确定关系 · 一年","他问你：「如果我先离开，你会怎样？」","你先想到的是？",[["讲个故事回答，不直接答","denpa"],["追问为什么这么问","jirai"],["会难过，但日子照过","clear"],["那我也走，谁不会","flirt"]]],
+ ["③ 确定关系 · 一年","他妈妈加了你微信，礼貌地问了问你的工作和家里情况。","你最先想到的是？",[["他是不是跟家里说了什么","guard"],["完了，我该怎么回","utsu"],["先别多说，问问他","deep"],["回得客气一点就好","tsun"]]],
+ ["③ 确定关系 · 一年","他问你以前的事，问你有没有很深地喜欢过谁。","最先想到的是？",[["照实说，但只说该说的","clear"],["说「没有」，其实不太想讲","tsun"],["讲一个故事，把重点绕开","denpa"],["说一点，留一点","moon"]]],
+ ["③ 确定关系 · 一年","他做了一件触及你原则的事——比如拿你的东西当成自己的成果，或者对你撒了一个很大的谎。","最先冒出来的是？",[["直接断，不必再解释","clear"],["先问清楚是哪一步出的问题","guard"],["不说，但心里划一条线","deep"],["当场翻脸","utsu"]]],
+ ["③ 确定关系 · 一年","你发现他把你们吵架的细节讲给朋友听，朋友又来问你。","最先想到的是？",[["私事被拿出去讲了","deep"],["他是不是在别人面前说我不好","utsu"],["先跟他说清楚边界","clear"],["算了，他大概也只是想找人聊聊","guard"]]],
+
+ ["④ 稳定期 · 一年","他加班到很晚，十一点还没吃饭，也没说几点回。","你最先想到的是？",[["他还没吃饭","guard"],["今晚又要很晚","grav"],["该不该催一句","deep"],["我又被排在后面了","utsu"]]],
+ ["④ 稳定期 · 一年","吵架之后他不说话了，坐在那儿看手机，不看你。","你最先想到的是？",[["他是不是要走","utsu"],["先去倒杯水，等他自己说","guard"],["不能让他一个人待着","grav"],["也沉默，把话压回去","deep"]]],
+ ["④ 稳定期 · 两年","他失业了，一个月没找到方向，情绪很低，也不太说话。","你先想到的是？",[["先帮他把日子稳住","guard"],["慢慢来，我一直在","grav"],["安静陪着，不多问","deep"],["他会不会因此离开","utsu"]]],
+ ["④ 稳定期 · 一年","因为一件小事冷战了，两天，谁都没提。","最先冒出来的是？",[["先去做自己的事，等它过去","buoy"],["发一句很轻的话","moon"],["死等，等他先","tsun"],["先低头，怕真的冷掉","dep"]]],
+ ["④ 稳定期 · 两年","你们认真地聊了未来：他想留在这座城市，你想去另一座。","你先想到的是？",[["能不能排一个两边都行的方案","grav"],["先不急着定，看以后","moon"],["各自都留一点余地","buoy"],["这件事得有个期限","clear"]]],
+ ["④ 稳定期 · 两年","他生病住院了，你第三天才知道，是别人告诉你的。","最先冒出来的是？",[["他怎么不告诉我","utsu"],["先去医院，别的以后说","guard"],["我是不是没被当成自己人","dep"],["电话打过去，先问情况","deep"]]],
+ ["④ 稳定期 · 半年","他要去很远的地方工作三年，问你要不要等他。","你最先想到的是？",[["三年怎么过，先算清楚","guard"],["那就一起想办法","grav"],["等，但各自过好自己的","moon"],["他会不会在那边变","dep"]]],
+ ["④ 稳定期 · 两年","你拿到一个外地的好机会，去了就要分开两年。他不想走。","最先想到的是？",[["能不能两边都保住","grav"],["先算清楚代价，再谈感情","clear"],["我也可以不去","moon"],["他为什么不支持我","guard"]]],
+
+ ["⑤ 结束后 · 半年","很久以后你想起他，是在一个很普通的下午。","最先冒出来的是？",[["收起来，不常打开","deep"],["如果当初再努力一点","utsu"],["希望他过得好","guard"],["去问一句近况","grav"]]]
+];
+
+var answers = new Array(Q.length).fill(null);
+var idx = 0;
+var el = function(id){return document.getElementById(id)};
+el("start").onclick = function(){ el("intro").classList.add("hide"); el("quiz").classList.remove("hide"); idx=0; render(); };
+el("again").onclick = function(){ location.reload(); };
+el("prev").onclick = function(){ if(idx>0){ idx--; render(); } };
+
+function choose(val){
+  answers[idx] = val;
+  if(idx < Q.length-1){ idx++; render(); }
+  else { showResult(); }
+}
+
+function render(){
+  var item = Q[idx];
+  el("pnum").textContent = "第 "+(idx+1)+" / "+Q.length+" 题";
+  var marked = answers.filter(function(a){return a==="skip"||a==="both"}).length;
+  el("pskip").textContent = marked>0 ? ("已标记 "+marked+" 题") : "";
+  el("qnum").textContent = "QUESTION "+String(idx+1).padStart(2,"0");
+  el("qstage").textContent = item[0];
+  el("qset").textContent = item[1];
+  el("qtext").textContent = item[2];
+  el("pbar").style.width = (idx/Q.length*100)+"%";
+  el("prev").disabled = (idx===0);
+  var answered = answers.filter(function(a){return a!==null}).length;
+  el("mid").textContent = "已答 "+answered+" / "+Q.length;
+
+  var box = el("opts"); box.innerHTML = "";
+  var cur = answers[idx];
+  item[3].forEach(function(o){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt" + (cur===o[1] ? " sel" : ""); b.textContent = o[0];
+    b.onclick = function(){ choose(o[1]); };
+    box.appendChild(b);
+  });
+  var s1 = document.createElement("button");
+  s1.type="button"; s1.className="opt skip"+(cur==="skip"?" sel":""); s1.textContent="都不像我（不计分）";
+  s1.onclick = function(){ choose("skip"); };
+  box.appendChild(s1);
+  var s2 = document.createElement("button");
+  s2.type="button"; s2.className="opt skip"+(cur==="both"?" sel":""); s2.textContent="好几个都像（不计分，记为题目区分不清）";
+  s2.onclick = function(){ choose("both"); };
+  box.appendChild(s2);
+}
+
+function showResult(){
+  el("quiz").classList.add("hide");
+  el("result").classList.remove("hide");
+  var score = {}, skips=0, ambas=0;
+  DIMS.forEach(function(d){ score[d.k]=0 });
+  answers.forEach(function(a){
+    if(a==="skip"){ skips++; }
+    else if(a==="both"){ ambas++; }
+    else if(a && score.hasOwnProperty(a)){ score[a]++; }
+  });
+  var arr = DIMS.map(function(d){ return {n:d.n, d:d.d, v:score[d.k]} });
+  arr.sort(function(a,b){ return b.v-a.v; });
+  var main = arr[0], aux = arr[1];
+  el("mainName").textContent = main.n;
+  el("mainDesc").textContent = main.d;
+  el("auxName").textContent = aux.n;
+  el("auxDesc").textContent = aux.d;
+  el("rsub").textContent = "主人格 "+main.n+" · 辅人格 "+aux.n;
+
+  var max = main.v || 1, html = "";
+  arr.forEach(function(d,i){
+    var lvl = i<3 ? "高" : (i<7 ? "中" : "低");
+    var w = Math.max(2, Math.round(d.v/max*100));
+    var col = i<3 ? "#7fb2ff" : (i<7 ? "#4f7fff" : "#3b4c63");
+    html += '<div class="row"><span>'+d.n+'<span class="badge">'+lvl+'</span></span><span>第 '+(i+1)+'</span></div>'
+          + '<div class="track"><i style="width:'+w+'%;background:'+col+'"></i></div>'
+          + '<div class="desc">'+d.d+'</div>';
+  });
+  el("dims").innerHTML = html;
+  var valid = Q.length - skips - ambas;
+  el("quality").textContent = Q.length+" 题：有效作答 "+valid+" 题，都不像我 "+skips+" 题，好几个都像 "+ambas+" 题。"
+    + ((skips+ambas)>=10 ? " 标记偏多，这份结果只能当参考。" : "");
+}
+</script>
+</body>
+</html>
